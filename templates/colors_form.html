@@ -1,0 +1,46 @@
+{{template "base" .}}
+
+{{define "title"}}{{.Title}} — Admin Panel{{end}}
+
+{{define "body"}}
+{{template "sidebar" .}}
+<div class="main">
+  <div class="topbar"><h2>{{.Title}}</h2></div>
+  <div class="content">
+    <div class="card" style="max-width:480px;">
+      <div class="card-header">
+        <span class="card-title">{{.Title}}</span>
+        <a href="/admin/colors" class="btn btn-outline btn-sm">&#8592; Back</a>
+      </div>
+      <div class="card-body">
+        {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+        <form method="POST" action="{{if .Color}}/admin/colors/{{.Color.ID}}{{else}}/admin/colors{{end}}">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" value="{{if .Color}}{{.Color.Name}}{{end}}" placeholder="e.g. Crimson Red" required>
+          </div>
+          <div class="form-group">
+            <label>Hex Code</label>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <input type="color" id="colorPicker" value="{{if .Color}}{{.Color.HexCode}}{{else}}#3b82f6{{end}}" style="width:60px;flex-shrink:0;">
+              <input type="text" name="hex_code" id="hexText" value="{{if .Color}}{{.Color.HexCode}}{{else}}#3b82f6{{end}}" placeholder="#3b82f6" pattern="#[0-9a-fA-F]{6}" style="flex:1;" required>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:8px;">
+            <button type="submit" class="btn btn-primary">{{if .Color}}Save Changes{{else}}Create Color{{end}}</button>
+            <a href="/admin/colors" class="btn btn-outline">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const picker = document.getElementById('colorPicker');
+  const hexText = document.getElementById('hexText');
+  picker.addEventListener('input', () => { hexText.value = picker.value; });
+  hexText.addEventListener('input', () => {
+    if (/^#[0-9a-fA-F]{6}$/.test(hexText.value)) picker.value = hexText.value;
+  });
+</script>
+{{end}}

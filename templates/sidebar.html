@@ -1,0 +1,42 @@
+{{define "sidebar"}}
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h1>&#9635; AdminPanel</h1>
+    <p>Shapes &amp; Colors</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-label">Overview</div>
+      <a href="/admin/dashboard" class="nav-item {{if eq .ActivePage "dashboard"}}active{{end}}">
+        <span class="nav-icon">&#128202;</span> Dashboard
+      </a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Catalog</div>
+      <a href="/admin/colors" class="nav-item {{if eq .ActivePage "colors"}}active{{end}}">
+        <span class="nav-icon">&#127912;</span> Colors
+      </a>
+      <a href="/admin/shapes" class="nav-item {{if eq .ActivePage "shapes"}}active{{end}}">
+        <span class="nav-icon">&#9650;</span> Shapes
+      </a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">System</div>
+      <a href="/admin/backup" class="nav-item {{if eq .ActivePage "backup"}}active{{end}}">
+        <span class="nav-icon">&#128190;</span> Backup
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar">{{if .Email}}{{slice .Email 0 1}}{{else}}A{{end}}</div>
+      <div>
+        <div class="user-email">{{.Email}}</div>
+        <form method="POST" action="/logout" style="margin-top:4px">
+          <button type="submit" class="btn-logout">&#8594; Logout</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</aside>
+{{end}}

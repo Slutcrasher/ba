@@ -1,0 +1,34 @@
+{{template "base" .}}
+
+{{define "title"}}Login — Admin Panel{{end}}
+
+{{define "body"}}
+<style>
+  body { background: linear-gradient(135deg, #1a1f2e 0%, #2d3348 100%); align-items: center; justify-content: center; }
+  .login-box { width: 380px; background: #fff; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.3); padding: 40px; margin: auto; }
+  .login-logo { text-align: center; margin-bottom: 28px; }
+  .login-logo h1 { font-size: 22px; font-weight: 700; color: #1a1f2e; }
+  .login-logo p { font-size: 13px; color: #64748b; margin-top: 4px; }
+  .login-box .form-group { margin-bottom: 16px; }
+  .login-btn { width: 100%; padding: 11px; background: #3b82f6; color: #fff; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s; }
+  .login-btn:hover { background: #2563eb; }
+</style>
+<div class="login-box">
+  <div class="login-logo">
+    <h1>&#9635; Admin Panel</h1>
+    <p>Shapes &amp; Colors Management</p>
+  </div>
+  {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+  <form method="POST" action="/login">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="admin@admin.ru" required autofocus>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••" required>
+    </div>
+    <button type="submit" class="login-btn">Sign In</button>
+  </form>
+</div>
+{{end}}

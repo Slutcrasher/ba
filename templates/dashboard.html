@@ -1,0 +1,43 @@
+{{template "base" .}}
+
+{{define "title"}}Dashboard — Admin Panel{{end}}
+
+{{define "body"}}
+{{template "sidebar" .}}
+<div class="main">
+  <div class="topbar"><h2>Dashboard</h2></div>
+  <div class="content">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{.ColorCount}}</div>
+        <div class="stat-label">&#127912; Total Colors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{.ShapeCount}}</div>
+        <div class="stat-label">&#9650; Total Shapes</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Quick Actions</span>
+        </div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+          <a href="/admin/colors/new" class="btn btn-primary">&#43; Add Color</a>
+          <a href="/admin/shapes/new" class="btn btn-outline">&#43; Add Shape</a>
+          <a href="/admin/backup" class="btn btn-outline">&#128190; Manage Backups</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">About</span>
+        </div>
+        <div class="card-body" style="font-size:14px;color:#64748b;line-height:1.7;">
+          <p>Manage your <strong>Colors</strong> and <strong>Shapes</strong> catalog. Each shape is associated with exactly one color (Many-to-One relationship).</p>
+          <p style="margin-top:12px;">Use the <strong>Backup</strong> section to create, restore, and manage database backups via the integrated Go backup library.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

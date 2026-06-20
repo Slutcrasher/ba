@@ -1,0 +1,52 @@
+{{template "base" .}}
+
+{{define "title"}}Colors — Admin Panel{{end}}
+
+{{define "body"}}
+{{template "sidebar" .}}
+<div class="main">
+  <div class="topbar"><h2>Colors</h2></div>
+  <div class="content">
+    {{if .Flash}}<div class="alert alert-success">{{.Flash}}</div>{{end}}
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">All Colors</span>
+        <a href="/admin/colors/new" class="btn btn-primary btn-sm">&#43; New Color</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Swatch</th>
+              <th>Name</th>
+              <th>Hex Code</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Colors}}
+            <tr>
+              <td style="color:#94a3b8;">{{.ID}}</td>
+              <td><span class="color-swatch" style="background:{{.HexCode}};"></span></td>
+              <td style="font-weight:500;">{{.Name}}</td>
+              <td><code style="background:#f1f5f9;padding:2px 7px;border-radius:4px;font-size:12px;">{{.HexCode}}</code></td>
+              <td style="color:#94a3b8;font-size:13px;">{{.CreatedAt.Format "02 Jan 2006"}}</td>
+              <td>
+                <a href="/admin/colors/{{.ID}}/edit" class="btn btn-outline btn-sm">Edit</a>
+                <form method="POST" action="/admin/colors/{{.ID}}/delete" style="display:inline;">
+                  <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this color?')">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:32px;">No colors yet. <a href="/admin/colors/new" style="color:#3b82f6;">Add one</a>.</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

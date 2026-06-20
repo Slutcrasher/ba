@@ -1,0 +1,100 @@
+{{template "base" .}}
+
+{{define "title"}}Backup Management — Admin Panel{{end}}
+
+{{define "body"}}
+{{template "sidebar" .}}
+<div class="main">
+  <div class="topbar"><h2>Database Backup</h2></div>
+  <div class="content">
+    {{if .Flash}}<div class="alert alert-success">{{.Flash}}</div>{{end}}
+    {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <div class="card-header"><span class="card-title">&#43; Create Backup</span></div>
+        <div class="card-body">
+          <form method="POST" action="/admin/backup/create">
+            <div class="form-group">
+              <label>Database Name</label>
+              <input type="text" name="database" value="{{.DBName}}" required>
+            </div>
+            <div class="form-group">
+              <label>Target Storage</label>
+              <select name="storage">
+                <option value="">— Default Storage —</option>
+                {{range .StorageList}}
+                <option value="{{.Name}}">{{.Name}} ({{.Path}})</option>
+                {{end}}
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Backup</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">&#128193; Add Storage</span></div>
+        <div class="card-body">
+          <form method="POST" action="/admin/backup/storages/add">
+            <div class="form-group">
+              <label>Storage Name</label>
+              <input type="text" name="name" placeholder="e.g. scheduled" required>
+            </div>
+            <div class="form-group">
+              <label>Directory Path</label>
+              <input type="text" name="path" placeholder="e.g. /backups/scheduled" required>
+            </div>
+            <button type="submit" class="btn btn-success">Add Storage</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">&#128190; Storages &amp; Backups</span></div>
+      <div class="card-body" style="padding:0;">
+        {{if not .Storages}}
+        <p style="padding:24px;color:#94a3b8;text-align:center;">No storages configured.</p>
+        {{end}}
+        {{range .Storages}}
+        {{$storageName := .Name}}
+        <div class="storage-card" style="margin:16px;border-radius:6px;">
+          <div class="storage-header">
+            <div>
+              <span class="storage-name">{{.Name}}</span>
+              <span class="storage-path"> &mdash; {{.Path}}</span>
+            </div>
+            <form method="POST" action="/admin/backup/storages/remove">
+              <input type="hidden" name="name" value="{{.Name}}">
+              <button type="submit" class="btn btn-outline btn-sm" style="color:#ef4444;border-color:#fecaca;" onclick="return confirm('Remove storage from config? Files on disk are NOT deleted.')">Remove</button>
+            </form>
+          </div>
+          {{if .Backups}}
+          {{range .Backups}}
+          <div class="backup-row">
+            <span class="backup-filename">{{.}}</span>
+            <div style="display:flex;gap:8px;">
+              <form method="POST" action="/admin/backup/restore">
+                <input type="hidden" name="storage" value="{{$storageName}}">
+                <input type="hidden" name="filename" value="{{.}}">
+                <button type="submit" class="btn btn-warning btn-sm" onclick="return confirm('Restore from this backup? Existing data will be overwritten.')">Restore</button>
+              </form>
+              <form method="POST" action="/admin/backup/delete">
+                <input type="hidden" name="storage" value="{{$storageName}}">
+                <input type="hidden" name="filename" value="{{.}}">
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Permanently delete this backup file?')">Delete</button>
+              </form>
+            </div>
+          </div>
+          {{end}}
+          {{else}}
+          <div class="no-backups">No backups in this storage yet.</div>
+          {{end}}
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

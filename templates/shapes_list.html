@@ -1,0 +1,58 @@
+{{template "base" .}}
+
+{{define "title"}}Shapes — Admin Panel{{end}}
+
+{{define "body"}}
+{{template "sidebar" .}}
+<div class="main">
+  <div class="topbar"><h2>Shapes</h2></div>
+  <div class="content">
+    {{if .Flash}}<div class="alert alert-success">{{.Flash}}</div>{{end}}
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">All Shapes</span>
+        <a href="/admin/shapes/new" class="btn btn-primary btn-sm">&#43; New Shape</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Sides</th>
+              <th>Color</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Shapes}}
+            <tr>
+              <td style="color:#94a3b8;">{{.ID}}</td>
+              <td style="font-weight:500;">{{.Name}}</td>
+              <td>
+                {{if eq .Sides 0}}<span style="color:#94a3b8;">&#8734;</span>
+                {{else}}{{.Sides}}{{end}}
+              </td>
+              <td>
+                <span class="color-swatch" style="background:{{.ColorHex}};"></span>
+                {{.ColorName}}
+              </td>
+              <td style="color:#94a3b8;font-size:13px;">{{.CreatedAt.Format "02 Jan 2006"}}</td>
+              <td>
+                <a href="/admin/shapes/{{.ID}}/edit" class="btn btn-outline btn-sm">Edit</a>
+                <form method="POST" action="/admin/shapes/{{.ID}}/delete" style="display:inline;">
+                  <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this shape?')">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:32px;">No shapes yet. <a href="/admin/shapes/new" style="color:#3b82f6;">Add one</a>.</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

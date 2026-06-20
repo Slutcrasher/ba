@@ -1,0 +1,45 @@
+{{template "base" .}}
+
+{{define "title"}}{{.Title}} — Admin Panel{{end}}
+
+{{define "body"}}
+{{template "sidebar" .}}
+<div class="main">
+  <div class="topbar"><h2>{{.Title}}</h2></div>
+  <div class="content">
+    <div class="card" style="max-width:480px;">
+      <div class="card-header">
+        <span class="card-title">{{.Title}}</span>
+        <a href="/admin/shapes" class="btn btn-outline btn-sm">&#8592; Back</a>
+      </div>
+      <div class="card-body">
+        {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+        <form method="POST" action="{{if .Shape}}/admin/shapes/{{.Shape.ID}}{{else}}/admin/shapes{{end}}">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" value="{{if .Shape}}{{.Shape.Name}}{{end}}" placeholder="e.g. Triangle" required>
+          </div>
+          <div class="form-group">
+            <label>Number of Sides <span style="color:#94a3b8;font-weight:400;">(0 = curved/infinite)</span></label>
+            <input type="number" name="sides" value="{{if .Shape}}{{.Shape.Sides}}{{else}}3{{end}}" min="0" max="100" required>
+          </div>
+          <div class="form-group">
+            <label>Color</label>
+            <select name="color_id" required>
+              <option value="">— Select a color —</option>
+              {{range .Colors}}
+              <option value="{{.ID}}" {{if $.Shape}}{{if eq $.Shape.ColorID .ID}}selected{{end}}{{end}}>{{.Name}} ({{.HexCode}})</option>
+              {{end}}
+            </select>
+            {{if not .Colors}}<p style="font-size:12px;color:#ef4444;margin-top:6px;">No colors available. <a href="/admin/colors/new">Add a color first</a>.</p>{{end}}
+          </div>
+          <div style="display:flex;gap:10px;margin-top:8px;">
+            <button type="submit" class="btn btn-primary">{{if .Shape}}Save Changes{{else}}Create Shape{{end}}</button>
+            <a href="/admin/shapes" class="btn btn-outline">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}
